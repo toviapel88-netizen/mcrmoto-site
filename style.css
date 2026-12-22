@@ -113,17 +113,12 @@ header{height:60px}html{scroll-padding-top:59px}nav{gap:18px;font-size:15px}.bra
 .m .wall li.in{clip-path:inset(0)}
 .m .wall img{scale:1.16;transition:scale 1.4s cubic-bezier(.2,.8,.2,1)}.m .wall li.in img{scale:1.02}
 .m .shots img{transition:opacity .45s}
-.m .asks button{transition:background .3s,color .3s}
 .m .say:not(.typing) .words{animation:up .35s both}
 .m .keys .phone{transform:perspective(1100px) rotateY(calc((.5 - var(--p,.5))*-34deg)) translateY(calc((.5 - var(--p,.5))*110px))}
 .m .app .phone,.m .torque .phone{transform:perspective(1100px) rotateY(calc((.5 - var(--p,.5))*30deg)) translateY(calc((.5 - var(--p,.5))*120px))}
 .m .torque .field{clip-path:inset(0 calc(max(0,.42 - var(--p,1))*22%) round calc(max(0,.42 - var(--p,1))*130px))}
 @media(hover:hover){.m .wall li.in:hover img{scale:1.09;transition-duration:.6s}}
 @media(min-width:761px){.m .ink{translate:calc(var(--mx,0)*-14px) calc((var(--p,.5) - .5)*150px)}}
-@media(min-width:900px) and (min-height:640px){
-.m .ai{padding-bottom:0}.m .track{height:300vh}
-.m .demo{position:sticky;top:72px;height:calc(100svh - 72px)}
-.m .shots{width:min(330px,calc((100svh - 170px)*.47))}}
 @media(max-width:760px){.m .keys .phone,.m .app .phone,.m .torque .phone{transform:translateY(calc((.5 - var(--p,.5))*50px))}}
 /* Tablets and small laptops: keep the bike clear of the words. */
 @media(min-width:761px) and (max-width:1180px){.ink{height:112%;width:60vw;right:-6vw;object-fit:cover}.pitch{width:43%}.pitch h1{font-size:7vw}.pitch p{font-size:18px}}
@@ -132,6 +127,18 @@ header{height:60px}html{scroll-padding-top:59px}nav{gap:18px;font-size:15px}.bra
 .tiers dl{margin:0 0 24px}.tiers dl div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-top:1px solid #0003;font-size:16px;line-height:1.4}
 .tiers dd{margin:0;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}.tiers .no dd{font-size:16px;font-weight:400}.tiers .top dl div{border-color:#fff3}.tiers .top dd{color:var(--gold)}
 .plans .fine{max-width:72ch}
+
+/* The three questions: raised keys with an arrow, so they read as buttons. */
+.try{font-size:19px;font-weight:600;margin-bottom:4px}
+.asks button{position:relative;padding-right:84px;background:#2a251d;box-shadow:0 5px 0 #4a4033;transition:transform .12s,box-shadow .12s,background .2s,color .2s}
+.asks button::before{content:"";position:absolute;right:22px;top:50%;width:42px;height:42px;margin-top:-21px;border-radius:50%;background:var(--ember)}
+.asks button::after{content:"";position:absolute;right:39px;top:50%;width:10px;height:10px;margin-top:-6px;border:solid #140a04;border-width:3px 3px 0 0;transform:rotate(45deg);transition:right .2s}
+.asks button:hover{background:#383126}.asks button:hover::after{right:35px}
+.asks button:active,.asks button[aria-pressed=true]{transform:translateY(5px);box-shadow:0 0 0 #4a4033}
+.asks button[aria-pressed=true]::before{background:var(--ink)}.asks button[aria-pressed=true]::after{border-color:var(--gold);right:36px;width:9px;height:16px;margin-top:-11px;border-width:0 3px 3px 0}
+@keyframes ring{0%{box-shadow:0 0 0 0 #d9622bb0}70%,100%{box-shadow:0 0 0 18px #d9622b00}}
+.m .asks:not(.used) button[aria-pressed=false]::before{animation:ring 1.8s ease-out infinite}
+.m .asks:not(.used) button:last-of-type::before{animation-delay:.6s}
 
 /* Privacy page */
 .policy{max-width:760px;margin:0 auto;padding:56px 24px 96px;overflow-wrap:break-word}

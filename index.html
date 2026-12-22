@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon-180.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver"in window)document.documentElement.classList.add("m")</script>
 </head>
 <body>
@@ -43,8 +43,9 @@
 <h2>Bring your own AI</h2>
 <p>MCR Moto doesn't lock you into one assistant. Give yours a key, and it can read your garage and add to it while you're riding, wrenching or nowhere near the app.</p>
 </div>
-<div class="track"><div class="demo">
+<div class="demo">
 <div class="asks" role="group" aria-label="Try an example">
+<p class="try">Press a question to see what happens</p>
 <button aria-pressed="true" data-say="Saved to your Sport Chief. It's in your Inbox."><b>Save it</b>Put this fairing research in my Sport Chief.</button>
 <button aria-pressed="false" data-say="Your Bel Air was due for service on December 16. The Sport Chief is next, on January 3."><b>Check it</b>What needs doing in my garage?</button>
 <button aria-pressed="false" data-say="Six: a Sport Chief, a Bel Air, a Montauk, a Skyhawk, a Bambi and a tractor."><b>List it</b>What have I got in there right now?</button>
@@ -52,7 +53,7 @@
 <small>Example conversations. App screens show sample vehicles.</small>
 </div>
 <div class="phone shots"><img class=on src="assets/app-inbox.webp" width="780" height="1594" alt="MCR Moto Inbox showing Batwing fairing research, added by an assistant and filed to a 2023 Sport Chief"><img aria-hidden=true src="assets/app-service.webp" width="780" height="1594" alt="MCR Moto Service tab listing one overdue item and three due in the next 30 days"><img aria-hidden=true src="assets/app-garage.webp" width="780" height="1594" alt="MCR Moto garage screen with motorcycles, boats, cars, planes, trailers and heavy machinery"></div>
-</div></div>
+</div>
 </section>
 
 <section class="keys band" data-p>
@@ -133,7 +134,7 @@ const root=document.documentElement,motion=root.classList.contains('m');
 const $=(q,e=document)=>[...e.querySelectorAll(q)];
 
 // The "bring your own AI" demo: three requests, three real app screens.
-const asks=$('.asks button'),shots=$('.shots img'),say=document.querySelector('.say'),track=document.querySelector('.track');
+const asks=$('.asks button'),shots=$('.shots img'),say=document.querySelector('.say');
 const words=document.createElement('span'),dots=document.createElement('span');
 words.className='words';dots.className='dots';dots.innerHTML='<i></i><i></i><i></i>';dots.setAttribute('aria-hidden','true');
 words.textContent=say.textContent;say.replaceChildren(words,dots);
@@ -145,13 +146,7 @@ const show=i=>{
   const done=()=>{say.classList.remove('typing');words.textContent=asks[i].dataset.say};
   if(motion){say.classList.add('typing');timer=setTimeout(done,600)}else done();
 };
-const pinned=()=>motion&&matchMedia('(min-width:900px) and (min-height:640px)').matches;
-const room=()=>track.offsetHeight-innerHeight+72;
-let touched=false;
-asks.forEach((b,i)=>b.addEventListener('click',()=>{
-  touched=true;show(i);
-  if(pinned())scrollTo({top:track.getBoundingClientRect().top+scrollY-72+room()*(i+.5)/3,behavior:'instant'});
-}));
+asks.forEach((b,i)=>b.addEventListener('click',()=>{b.closest('.asks').classList.add('used');show(i)}));
 
 if(motion){
   // Reveal once on the way down.
@@ -173,15 +168,9 @@ if(motion){
     parts.forEach((e,i)=>{const b=boxes[i];if(b.bottom<-200||b.top>h+200)return;
       const p=e.matches('.hero')?.5+Math.min(1,scrollY/b.height)/2:Math.min(1,Math.max(0,(h-b.top)/(h+b.height)));
       e.style.setProperty('--p',p.toFixed(4))});
-    if(pinned()){const y=(72-track.getBoundingClientRect().top)/room();if(y>-.3&&y<1.3)show(Math.min(2,Math.max(0,Math.floor(y*3))))}
   };
   const ask=()=>{if(!queued){queued=true;requestAnimationFrame(draw)}};
   addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);draw();
-
-  // On phones the demo plays through once by itself, unless someone taps first.
-  const play=new IntersectionObserver(es=>{if(!es[0].isIntersecting||pinned())return;play.disconnect();
-    [1,2,0].forEach((n,i)=>setTimeout(()=>{if(!touched&&!pinned())show(n)},3200*(i+1)))},{threshold:.5});
-  play.observe(document.querySelector('.asks'));
 
   if(matchMedia('(hover:hover)').matches){const hero=document.querySelector('.hero');
     hero.addEventListener('pointermove',e=>hero.style.setProperty('--mx',(e.clientX/innerWidth*2-1).toFixed(3)))}

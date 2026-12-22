@@ -16,7 +16,7 @@ def page(title, desc, root, body):
 <meta name="theme-color" content="#e6dac6">
 <link rel="icon" href="{root}assets/icon-180.png">
 <link rel="apple-touch-icon" href="{root}assets/icon-180.png">
-<link rel="stylesheet" href="{root}style.css?v=2">
+<link rel="stylesheet" href="{root}style.css?v=3">
 </head>
 <body>
 <header><a class="brand" href="{root}">MCR Moto</a><nav><a href="{root}#ai">Your AI</a><a href="{root}#app">The app</a><a href="{root}#plans">Plans</a></nav></header>
