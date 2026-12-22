@@ -15,7 +15,7 @@
 <main>
 <article class="wrap policy">
 <h1>MCR Moto Privacy Policy</h1>
-<p class="date">Effective December 22, 2026 · Version 1.1</p>
+<p class="date">Effective December 22, 2026 · Version 1.2</p>
 <p>MCR Moto (also called Malibu Cafe Racer, "MCR", "we") is a garage app for keeping records about your motorcycles, cars, boats, planes, RVs, heavy machinery, and other vehicles. This policy explains in plain words what information the app collects, why, which companies process it for us, and the choices you have.</p>
 <h2>What we collect</h2>
 <p>Account information: your name and email address, and an account ID. If you sign in with Apple or Google, we receive the identifier and email address those services share with us. Passwords are handled by our sign-in provider (Supabase Auth); we do not see or store your password in plain text.</p>
@@ -55,6 +55,14 @@
 <li>Value tracker (Premium): once a month, the make, model, year, name, category, engine, horsepower, and mileage of up to 10 of your vehicles are sent automatically to estimate their value. Your name, email address, and photos are not included.</li>
 </ul>
 <p>Apart from the monthly value tracker, nothing is sent to Anthropic unless you use an AI feature. Please do not put passwords, payment details, or other sensitive information into Torque chat or AI photos. AI answers can be wrong; always verify safety-critical information, such as torque specs, against your vehicle's official manual.</p>
+<h2>Connected assistants (your own AI)</h2>
+<p>With a paid plan, you can connect your own AI assistant to your garage in Settings → Connected assistants. This is optional and off until you create a key.</p>
+<ul>
+<li>You choose what each assistant may do: read your garage (vehicles, insurance/registration/warranty/service dates, and Inbox items), add to it (notes, links, research, and photos, filed to a vehicle you name), or both. An assistant can never delete anything, edit your vehicles, or access billing.</li>
+<li>Each assistant gets its own secret key, shown once. We store only a scrambled fingerprint of the key, never the key itself. Keys expire (30, 90, or 365 days, your choice) and you can revoke any assistant with one tap in the app, whether or not you have a paid plan. Revoking stops the key from making new requests right away. One narrow exception: a photo-upload link already issued to that assistant may keep working for up to 2 hours, but without a working key the photo cannot be filed into your garage. If your paid plan ends, assistant keys stop working until you resubscribe; they are not deleted.</li>
+<li>When your assistant reads or adds something, that information goes to the assistant service you chose, under that service's own privacy policy — for example, asking it about insurance expiry shares that date with it. Only connect assistants you trust.</li>
+<li>We keep a log of assistant activity (which assistant, what kind of action, and when) so you can see it in the app and we can prevent abuse. The log does not contain your notes' contents.</li>
+</ul>
 <h2>Photos and documents</h2>
 <p>Your photos are stored in private storage tied to your account and are shown in the app through temporary signed links. They are not public, and other users cannot see them unless you share your garage with them (see below). We do not send a photo to anyone else unless you use an AI feature on it (see above) or share it yourself. Deleting your account deletes the photos from that storage too. Your phone may also keep copies of some photos, as described in the next section.</p>
 <h2>Garage sharing</h2>
