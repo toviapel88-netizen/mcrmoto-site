@@ -1,0 +1,20 @@
+.connect{max-width:520px;margin:0 auto;padding:clamp(32px,7vw,72px) 24px 96px}
+.connect h1{font-size:clamp(32px,7vw,46px);margin-bottom:18px}
+.connect form{display:grid;gap:10px;margin-top:28px}
+.connect form label:not(.choice){font-weight:600;margin-top:8px}
+.connect input:not([type=checkbox]){font:inherit;width:100%;min-height:52px;padding:0 16px;border:2px solid var(--brown);border-radius:12px;background:#f6efe2;color:var(--ink)}
+.connect input:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+.connect .go,.connect .other{font:600 17px Inter,system-ui,sans-serif;width:100%;min-height:54px;border-radius:12px;cursor:pointer;margin-top:10px}
+.connect .go{border:0;background:var(--ink);color:#fff}
+.connect .other{border:2px solid var(--ink);background:none;color:var(--ink)}
+.connect button:disabled{opacity:.55;cursor:default}
+.connect .link{font:inherit;padding:0;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.choice{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:16px;background:#f6efe2;cursor:pointer}
+.choice[hidden]{display:none}
+.choice input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--ember)}
+.choice b{display:block}
+.connect .never{margin-top:6px;font-size:17px}
+.problem{color:#8f2708;font-weight:600}.problem:empty{display:none}
+.hint{margin-top:26px;font-size:15px;color:var(--brown)}
+#who,#host{overflow-wrap:anywhere}
+.connect h1:focus{outline:none}

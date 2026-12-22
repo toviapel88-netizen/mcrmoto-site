@@ -1,0 +1,18 @@
+{
+  "issuer": "https://mcrmoto.com",
+  "authorization_endpoint": "https://mcrmoto.com/connect/",
+  "token_endpoint": "https://uxbnnrydamcdtgbhzaon.supabase.co/functions/v1/assistant-oauth/token",
+  "registration_endpoint": "https://uxbnnrydamcdtgbhzaon.supabase.co/functions/v1/assistant-oauth/register",
+  "revocation_endpoint": "https://uxbnnrydamcdtgbhzaon.supabase.co/functions/v1/assistant-oauth/revoke",
+  "client_id_metadata_document_supported": true,
+  "authorization_response_iss_parameter_supported": true,
+  "response_types_supported": ["code"],
+  "response_modes_supported": ["query"],
+  "grant_types_supported": ["authorization_code", "refresh_token"],
+  "token_endpoint_auth_methods_supported": ["none"],
+  "revocation_endpoint_auth_methods_supported": ["none"],
+  "code_challenge_methods_supported": ["S256"],
+  "scopes_supported": ["garage:read", "garage:write", "offline_access"],
+  "service_documentation": "https://mcrmoto.com/",
+  "op_policy_uri": "https://mcrmoto.com/privacy/"
+}

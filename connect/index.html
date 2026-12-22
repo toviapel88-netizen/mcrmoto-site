@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://uxbnnrydamcdtgbhzaon.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Connect your AI | MCR Moto</title>
+<meta name="theme-color" content="#e6dac6">
+<link rel="icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="connect.css">
+<script src="connect.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="../">MCR Moto</a></header>
+<main class="connect">
+<noscript><h1>JavaScript is off</h1><p>Turn it on to connect your AI.</p></noscript>
+
+<section id="wait" aria-live="polite" hidden><p>One moment…</p></section>
+
+<section id="stop" hidden>
+<h1>That didn't work</h1>
+<p id="stop-why"></p>
+<button class="go" id="stop-back" type="button" hidden>Go back</button>
+</section>
+
+<section id="signin" hidden>
+<h1>Connect <span data-client></span></h1>
+<p>Sign in with your MCR Moto account to choose what <span data-client></span> can do.</p>
+<form id="password-form">
+<label for="email">Email</label>
+<input id="email" type="email" autocomplete="username" required maxlength="254">
+<label for="password">Password</label>
+<input id="password" type="password" autocomplete="current-password" required maxlength="200">
+<p class="problem" role="alert"></p>
+<button class="go" type="submit">Sign in</button>
+</form>
+<button class="other" id="google" type="button">Continue with Google</button>
+<p class="hint">Forgot your password? Reset it from the sign-in screen in the app.</p>
+</section>
+
+<section id="allow" hidden>
+<h1>Let <span data-client></span> into your garage?</h1>
+<p>Signed in as <b id="who"></b>. <button class="link" id="switch" type="button">Not you?</button></p>
+<form id="allow-form">
+<label class="choice" data-scope="garage:read"><input type="checkbox" value="garage:read" checked><span><b>Read my garage</b>Vehicles, due dates and what's in the Inbox</span></label>
+<label class="choice" data-scope="garage:write"><input type="checkbox" value="garage:write" checked><span><b>Add to my garage</b>Notes, links, research and photos</span></label>
+<p class="never">It can never delete anything, edit your vehicles or reach your billing.</p>
+<p class="problem" role="alert"></p>
+<button class="go" type="submit">Allow</button>
+<button class="other" id="deny" type="button">Don't allow</button>
+</form>
+<p class="hint">You'll go back to <b id="host"></b>. Only allow this if you just started it there. It lasts a year and replaces any earlier sign-in from <span data-client></span>. Remove it any time in the app: Settings, Connected assistants.</p>
+</section>
+</main>
+</body>
+</html>
