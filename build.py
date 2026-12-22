@@ -23,7 +23,7 @@ def page(title, desc, root, body):
 <main>
 {body}
 </main>
-<footer><div class="wrap"><span>© 2026 Malibu Cafe Racer</span><a href="mailto:mcrmoto@gmail.com">mcrmoto@gmail.com</a><a href="{root}privacy/">Privacy Policy</a></div></footer>
+<footer><div class="wrap"><span>© 2026 Malibu Cafe Racer</span><a href="mailto:amitdesignweb@gmail.com">amitdesignweb@gmail.com</a><a href="{root}privacy/">Privacy Policy</a></div></footer>
 </body>
 </html>
 """
@@ -63,5 +63,5 @@ rows = "\n".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in features)
 </dl>
 <section class="wrap about">
 <img src="assets/malibu-cafe-racer.png" alt="Malibu Cafe Racer logo: a rider on a vintage motorcycle">
-<div><h2>From Malibu Cafe Racer</h2><p>Questions about the app or your account? Email <a href="mailto:mcrmoto@gmail.com">mcrmoto@gmail.com</a>.</p></div>
+<div><h2>From Malibu Cafe Racer</h2><p>Questions about the app or your account? Email <a href="mailto:amitdesignweb@gmail.com">amitdesignweb@gmail.com</a>.</p></div>
 </section>"""), "utf8")
