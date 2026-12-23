@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon-180.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver"in window)document.documentElement.classList.add("m")</script>
 </head>
 <body>
@@ -96,18 +96,19 @@
 <div class="phone"><img src="assets/app-service.webp" width="780" height="1594" loading="lazy" alt="Service tab: 1 overdue, 3 in the next 30 days, 10 later"></div>
 </section>
 
-<section class="torque" data-p><div class="field band">
-<div class="phone"><img src="assets/app-ai.webp" width="780" height="1594" loading="lazy" alt="Torque, the built-in assistant, with quick questions"></div>
-<div>
+<section class="torque" id="torque" data-p><div class="field band">
+<div class="intro">
 <h2>No AI of your own? Meet Torque</h2>
-<p class="big">Torque is built into the app. It answers using your own mileage, records and what's coming up.</p>
-<ul>
-<li>Estimate what a vehicle is worth</li>
-<li>Fill in specs, or double-check yours</li>
-<li>Identify a vehicle from a photo</li>
-</ul>
+<p class="big">Torque is built into the app. He answers using your own mileage, records and what's coming up.</p>
+</div>
+<div class="jobs" role="group" aria-label="Ask Torque">
+<button aria-pressed="false" data-pose="talk" data-say="I'll look at the make, year and mileage, then give you a price for today's market.">What's my car worth?</button>
+<button aria-pressed="false" data-pose="stop" data-say="Hold on. I'll check them against the factory numbers and flag anything that looks off.">Are my specs right?</button>
+<button aria-pressed="false" data-pose="thumbs" data-say="Snap a photo. I'll give you the make, model and year.">What bike is this?</button>
 <p>Everyone gets a few free messages a month.</p>
 </div>
+<p class="reply" aria-live="polite">Got a question? Ask me one.</p>
+<div class="stage" role="img" aria-label="Torque, the MCR Moto mascot, in a helmet, goggles and leather jacket"><img class="on" data-pose="lean" src="assets/torque-lean.webp" width="640" height="966" loading="lazy" alt=""><img data-pose="think" src="assets/torque-think.webp" width="640" height="966" loading="lazy" alt=""><img data-pose="talk" src="assets/torque-talk.webp" width="640" height="966" loading="lazy" alt=""><img data-pose="stop" src="assets/torque-stop.webp" width="640" height="966" loading="lazy" alt=""><img data-pose="thumbs" src="assets/torque-thumbs.webp" width="640" height="966" loading="lazy" alt=""></div>
 </div>
 </section>
 
@@ -148,9 +149,22 @@ const show=i=>{
 };
 asks.forEach((b,i)=>b.addEventListener('click',()=>{b.closest('.asks').classList.add('used');show(i)}));
 
+// Torque: thinks it over, then answers in the pose that fits.
+const jobs=$('.jobs button'),poses=$('.stage img'),reply=document.querySelector('.reply');
+const text=document.createElement('span'),wait=dots.cloneNode(true);
+text.className='words';text.textContent=reply.textContent;reply.replaceChildren(text,wait);
+const pose=n=>poses.forEach(p=>p.classList.toggle('on',p.dataset.pose===n));
+let thinking;
+jobs.forEach(b=>b.addEventListener('click',()=>{
+  if(b.getAttribute('aria-pressed')==='true')return;
+  clearTimeout(thinking);jobs.forEach(o=>o.setAttribute('aria-pressed',o===b));
+  const answer=()=>{reply.classList.remove('typing');text.textContent=b.dataset.say;pose(b.dataset.pose)};
+  if(motion){pose('think');reply.classList.add('typing');thinking=setTimeout(answer,1300)}else answer();
+}));
+
 if(motion){
   // Reveal once on the way down.
-  const groups=['.lead>*','.keys li','.never','.keys h2','.wall h2','.app h2','.app .big','.app dl div','.torque h2','.torque .big','.torque li','.plans h2','.tiers>div','.end>*'];
+  const groups=['.lead>*','.keys li','.never','.keys h2','.wall h2','.app h2','.app .big','.app dl div','.torque h2','.torque .big','.jobs>*','.plans h2','.tiers>div','.end>*'];
   groups.forEach(q=>$(q).forEach((e,i)=>{e.classList.add('r');e.style.setProperty('--i',i)}));
   $('.wall li').forEach((e,i)=>e.style.setProperty('--i',i%3));
   const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
