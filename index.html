@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon-180.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="stylesheet" href="style.css?v=30">
+<link rel="stylesheet" href="style.css?v=31">
 <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver"in window)document.documentElement.classList.add("m")</script>
 </head>
 <body>
@@ -33,8 +33,8 @@
 <span class="soon">Coming soon to iPhone &amp; Android</span>
 <form class="launch" id="launch" action="mailto:amitdesignweb@gmail.com" method="post" enctype="text/plain">
 <label for="launch-email">Tell me when it launches</label>
-<div><input id="launch-email" name="email" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Join the launch list</button></div>
-<p class="launch-note" hidden>Thanks — your email app should open with your address ready to send. Press send in your email app to join. If it doesn't, write to <a href="mailto:amitdesignweb@gmail.com">amitdesignweb@gmail.com</a> and we'll add you.</p>
+<div><input id="launch-email" name="email" type="email" required maxlength="254" placeholder="Your email address" autocomplete="email" aria-describedby="launch-note"><input class="trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Join the launch list</button></div>
+<p class="launch-note" id="launch-note" role="status">We'll only email you about the launch. <a href="privacy/">Privacy</a></p>
 </form>
 </div></section>
 <section class="hero ask"><div class="pitch">
@@ -183,13 +183,18 @@ jobs.forEach(b=>b.addEventListener('click',()=>{
 }));
 
 // "Get the app" in the menu leads here until launch. At launch: iPhones go to the App Store, computers show a QR code to scan.
-// Launch list: no server yet, so the visitor's own email app carries the address to us.
-const lf=document.querySelector('#launch');
-if(lf)lf.addEventListener('submit',e=>{
-  e.preventDefault();
-  const em=lf.querySelector('input').value.trim();if(!em)return;
-  lf.querySelector('.launch-note').hidden=false;
-  location.href='mailto:amitdesignweb@gmail.com?subject='+encodeURIComponent('MCR Moto launch list')+'&body='+encodeURIComponent('Please tell me when MCR Moto launches.\nMy email: '+em);
+// Launch list: saves the email in our own database (the launch-list function in the app repo).
+const lf=document.querySelector('#launch'),ln=lf.querySelector('.launch-note'),lb=lf.querySelector('button');
+lf.addEventListener('submit',async e=>{
+  e.preventDefault();if(lb.disabled)return;
+  const box=lf.querySelector('#launch-email');lb.disabled=true;lb.textContent='Saving…';lf.classList.remove('bad');
+  let problem="We couldn't save that. Check your connection and try again.";
+  try{
+    const r=await fetch('https://uxbnnrydamcdtgbhzaon.supabase.co/functions/v1/launch-list',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:box.value,website:lf.elements.website.value})});
+    const d=await r.json();problem=r.ok&&d.ok?'':d.error||problem;
+  }catch{}
+  if(problem){lb.disabled=false;lb.textContent='Join the launch list';lf.classList.add('bad');ln.textContent=problem;box.focus({preventScroll:true});return}
+  lf.classList.add('joined');ln.textContent="You're on the list. We'll email you when the app is out.";
 });
 
 const open=document.querySelector('.open'),first=open.querySelector('.hero');

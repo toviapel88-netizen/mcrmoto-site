@@ -201,7 +201,7 @@ header a{white-space:nowrap}
 .launch>div{display:flex;gap:10px;flex-wrap:wrap}
 .launch input{font:inherit;padding:13px 16px;border:2px solid var(--ink);border-radius:10px;background:#fffdf7;flex:1 1 240px;color:var(--ink)}
 .launch button{font:inherit;font-weight:600;background:var(--ember);color:#140a04;border:0;border-radius:10px;padding:13px 20px;cursor:pointer}
-.launch-note{margin-top:12px;font-size:15px;max-width:46ch}
+.pitch .launch-note{margin:12px 0 0;font-size:16px;max-width:46ch}
 .launch-note a{font-weight:600}
 .cta{display:inline-block;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;padding:14px 22px;border-radius:10px;margin-top:28px}
 .family{background:var(--gold)}
@@ -220,3 +220,8 @@ header .get{background:var(--ink);color:#fff;padding:10px 16px;border-radius:10p
 .launch:target input{outline:3px solid var(--gold);outline-offset:3px}
 @media(max-width:760px){header nav{gap:13px;font-size:14px}header .get{padding:8px 11px}header .brand{font-size:17px}}
 @media(max-width:369px){header .abt{display:none}}
+.launch .trap{position:absolute;left:-9999px;width:1px;height:1px;padding:0;border:0;flex:none}
+.launch button:disabled{opacity:.65;cursor:default}
+.launch.bad .launch-note{color:#8f1d0c;font-weight:600}.launch.bad #launch-email{border-color:#8f1d0c}
+.launch.joined label,.launch.joined>div{display:none}.pitch .launch.joined .launch-note{font-size:20px;font-weight:600;line-height:1.45;margin:0;padding:16px 0 0;border-top:2px solid var(--gold)}
+.m .launch.joined .launch-note{animation:up .7s both}
