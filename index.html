@@ -15,13 +15,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon-180.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="stylesheet" href="style.css?v=29">
+<link rel="stylesheet" href="style.css?v=30">
 <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver"in window)document.documentElement.classList.add("m")</script>
 </head>
 <body>
 <header><i class="fuel" aria-hidden="true"></i>
 <a class="brand" href="./">MCR Moto</a>
-<nav><a href="#ai">Your AI</a><a class="opt" href="#app">The app</a><a href="#plans">Plans</a><a href="about/">About us</a></nav>
+<nav><a class="opt" href="#ai">Your AI</a><a class="opt" href="#app">The app</a><a href="#plans">Plans</a><a class="abt" href="about/">About us</a><a class="get" href="#launch">Get the app</a></nav>
 </header>
 <main>
 
@@ -132,8 +132,8 @@
 <h2>Start free. Add what you need.</h2>
 <div class="tiers">
 <div><h3>Free</h3><p class="price">$0</p><p class="plan-for">Try it with up to 3 vehicles.</p><p class="per">In your garage</p><dl><div><dt>Vehicles</dt><dd>3</dd></div></dl><p class="per">Each month</p><dl><div><dt>Torque messages</dt><dd>5</dd></div><div><dt>Price estimates</dt><dd>1</dd></div><div class="no"><dt>Spec auto-fills</dt><dd>None</dd></div><div class="no"><dt>Photo IDs</dt><dd>None</dd></div></dl><p class="per">Included</p><ul><li>Your vehicles, records and reminders</li><li>Photos, fuel and costs</li></ul></div>
-<div class="plus"><h3>Plus</h3><p class="badge">Most popular</p><p class="price">$4.99 <span>a month</span></p><p class="plan-for">For most owners: up to 20 vehicles, and connect your own AI.</p><p class="per">In your garage</p><dl><div><dt>Vehicles</dt><dd>20</dd></div></dl><p class="per">Each month</p><dl><div><dt>Torque messages</dt><dd>300</dd></div><div><dt>Price estimates</dt><dd>20</dd></div><div><dt>Spec auto-fills</dt><dd>10</dd></div><div><dt>Photo IDs</dt><dd>20</dd></div></dl><p class="per">Included</p><ul><li><b>Connect your own AI</b></li><li>8 app themes</li><li>Set how Torque replies</li></ul></div>
-<div class="pro"><h3>Pro</h3><p class="price">$8.99 <span>a month</span></p><p class="plan-for">Bigger collections, spending reports and PDF service history.</p><p class="per">In your garage</p><dl><div><dt>Vehicles</dt><dd>40</dd></div></dl><p class="per">Each month</p><dl><div><dt>Torque messages</dt><dd>800</dd></div><div><dt>Price estimates</dt><dd>25</dd></div><div><dt>Spec auto-fills</dt><dd>40</dd></div><div><dt>Photo IDs</dt><dd>40</dd></div></dl><p class="per">Included</p><ul><li><b>Connect your own AI</b></li><li>Everything in Plus</li><li>Spending reports</li><li>Service history as a PDF</li><li>Custom app icon</li></ul></div>
+<div class="plus"><h3>Plus</h3><p class="price">$4.99 <span>a month</span></p><p class="plan-for">Up to 20 vehicles, and connect your own AI.</p><p class="per">In your garage</p><dl><div><dt>Vehicles</dt><dd>20</dd></div></dl><p class="per">Each month</p><dl><div><dt>Torque messages</dt><dd>300</dd></div><div><dt>Price estimates</dt><dd>20</dd></div><div><dt>Spec auto-fills</dt><dd>10</dd></div><div><dt>Photo IDs</dt><dd>20</dd></div></dl><p class="per">Included</p><ul><li><b>Connect your own AI</b></li><li>8 app themes</li><li>Set how Torque replies</li></ul></div>
+<div class="pro"><h3>Pro</h3><p class="badge">Best for most owners</p><p class="price">$8.99 <span>a month</span></p><p class="plan-for">Bigger collections, spending reports and PDF service history.</p><p class="per">In your garage</p><dl><div><dt>Vehicles</dt><dd>40</dd></div></dl><p class="per">Each month</p><dl><div><dt>Torque messages</dt><dd>800</dd></div><div><dt>Price estimates</dt><dd>25</dd></div><div><dt>Spec auto-fills</dt><dd>40</dd></div><div><dt>Photo IDs</dt><dd>40</dd></div></dl><p class="per">Included</p><ul><li><b>Connect your own AI</b></li><li>Everything in Plus</li><li>Spending reports</li><li>Service history as a PDF</li><li>Custom app icon</li></ul></div>
 <div class="top"><h3>Premium</h3><p class="price">$15.99 <span>a month</span></p><p class="plan-for">Unlimited vehicles, garage sharing and a value tracker.</p><p class="per">In your garage</p><dl><div><dt>Vehicles</dt><dd>Unlimited</dd></div></dl><p class="per">Each month</p><dl><div><dt>Torque messages</dt><dd>1,600</dd></div><div><dt>Price estimates</dt><dd>50</dd></div><div><dt>Spec auto-fills</dt><dd>50</dd></div><div><dt>Photo IDs</dt><dd>50</dd></div></dl><p class="per">Included</p><ul><li><b>Connect your own AI</b></li><li>Everything in Pro</li><li>Value tracker for up to 10 vehicles</li><li>Share your garage with up to 5 people</li><li>Sell-ready report</li><li>Torque remembers you</li><li>3 more themes</li></ul></div>
 </div>
 <p class="assure">Cancel anytime in your Apple ID settings. You keep every vehicle and record if you downgrade or pause. No ads, ever.</p>
@@ -182,6 +182,7 @@ jobs.forEach(b=>b.addEventListener('click',()=>{
   if(motion){pose('think');reply.classList.add('typing');thinking=setTimeout(answer,1300)}else answer();
 }));
 
+// "Get the app" in the menu leads here until launch. At launch: iPhones go to the App Store, computers show a QR code to scan.
 // Launch list: no server yet, so the visitor's own email app carries the address to us.
 const lf=document.querySelector('#launch');
 if(lf)lf.addEventListener('submit',e=>{
