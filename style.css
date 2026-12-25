@@ -193,7 +193,7 @@ header a{white-space:nowrap}
 }
 .m .lamp{opacity:calc((var(--go,0) - .3)*1.5)}
 
-/* Top-five review changes (Dec 25): launch list, real photos, one Torque, family, pricing, trust */
+/* Top-five review changes (Dec 25, revised per Tovi's review): launch list, family, pricing, trust */
 /* .launch sits inside .hero .pitch, whose entrance animation targets .soon only, so the form simply appears with the pitch. */
 .launch{margin-top:24px;max-width:520px}
 .launch label{display:block;font-weight:600;margin-bottom:10px}
@@ -203,20 +203,13 @@ header a{white-space:nowrap}
 .launch-note{margin-top:12px;font-size:15px;max-width:46ch}
 .launch-note a{font-weight:600}
 .cta{display:inline-block;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;padding:14px 22px;border-radius:10px;margin-top:28px}
-.wall li{aspect-ratio:1}
-.wall li img{width:100%;height:100%;object-fit:cover}
-.family{display:grid;grid-template-columns:1.25fr 1fr;gap:72px;align-items:center;background:var(--gold)}
+.family{background:var(--gold)}
 .family p{font-size:20px;line-height:1.6;margin-top:22px;max-width:52ch}
-.family img{width:100%;border-radius:20px;object-fit:cover;aspect-ratio:4/5}
-.tiers .who{font-size:16px;line-height:1.45;margin:0 0 16px;color:var(--brown)}
-.tiers .plus .who{color:#140a04}
-.tiers .top .who{color:var(--dim)}
-.badge{display:inline-block;background:var(--ink);color:#fff;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:999px;margin:10px 0 0}
+.tiers>div{position:relative}
+.tiers .plan-for{font-size:16px;line-height:1.45;margin:0 0 16px;color:var(--brown)}
+.tiers .plus .plan-for{color:#140a04}
+.tiers .top .plan-for{color:var(--dim)}
+.badge{position:absolute;top:18px;right:18px;background:var(--ink);color:#fff;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:999px;margin:0}
 .assure{font-size:19px;font-weight:600;line-height:1.5;margin-top:30px;max-width:62ch}
 .gloss{margin-top:12px;color:var(--brown);max-width:72ch}
 .trust{padding:38px var(--gut);text-align:center;font-size:19px;font-weight:600;background:#f6efe2}
-footer .credits{flex-basis:100%;font-size:13px}
-.story .photo{position:absolute;right:var(--gut);top:50%;transform:translateY(-50%);width:min(400px,36vw);border-radius:20px;box-shadow:0 24px 60px #100e0b33}
-@media(max-width:1000px){.family{gap:40px}}
-@media(max-width:760px){.family{grid-template-columns:1fr}.family img{aspect-ratio:16/10}.story .photo{position:static;transform:none;width:min(420px,100%);margin-top:36px}}
-@media(min-width:761px) and (max-width:1250px){.story .tale{max-width:48vw}}

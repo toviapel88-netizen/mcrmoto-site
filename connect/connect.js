@@ -108,7 +108,12 @@ async function start() {
     try { returning = JSON.parse(sessionStorage.getItem('connect')); } catch { /* nothing saved */ }
     sessionStorage.removeItem('connect');
     history.replaceState(null, '', HERE); // drop Google's code from the address bar
-    if (!returning) { show('hello'); return; }
+    if (!returning) {
+      // Back from Google with a code or an error in the address, but nothing saved:
+      // that sign-in didn't finish, so this isn't a cold arrival.
+      if (query.has('code') || query.has('error')) { stop('Start from your AI: add MCR Moto there and press Connect.'); return; }
+      show('hello'); return;
+    }
     request = returning.request;
   }
   try {
