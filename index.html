@@ -15,28 +15,32 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon-180.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=28">
 <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver"in window)document.documentElement.classList.add("m")</script>
 </head>
 <body>
 <header><i class="fuel" aria-hidden="true"></i>
 <a class="brand" href="./">MCR Moto</a>
-<nav><a href="#ai">Your AI</a><a href="#app">The app</a><a href="#plans">Plans</a></nav>
+<nav><a href="#ai">Your AI</a><a class="opt" href="#app">The app</a><a href="#plans">Plans</a><a href="about/">About us</a></nav>
 </header>
 <main>
 
-<section class="hero" data-p>
-<img class="ink" src="assets/art-motorcycle.webp" width="1254" height="1254" alt="Ink painting of a motorcycle seen head-on, with gold splashes">
-<div class="pitch">
-<h1><span>Talk to</span> <span>your</span> <span>garage</span></h1>
-<p>Connect the AI you already use to MCR Moto. Ask it what's due. Tell it what to save. It goes to the right vehicle.</p>
+<div class="open">
+<div class="track"><div class="bike-pin"><div class="ride"><img src="assets/hero-bike.webp" width="1254" height="1254" fetchpriority="high" alt="Ink painting of a motorcycle seen head-on, with black and gold brush strokes"><i class="lamp" aria-hidden="true"></i></div></div></div>
+<section class="hero"><div class="pitch">
+<h1><span>Everything</span> <span>you’ve worked</span> <span>for, looked</span> <span>after</span></h1>
+<p>One private place for the service, paperwork and history of every vehicle you own.</p>
 <span class="soon">Coming soon to iPhone &amp; Android</span>
+</div></section>
+<section class="hero ask"><div class="pitch">
+<h2>Talk to your garage</h2>
+<p>Connect the AI you already use to MCR Moto. Ask it what's due. Tell it what to save. It goes to the right vehicle.</p>
 </div>
-<div class="talk" aria-label="Example conversation">
+<div class="talk" role="group" aria-label="Example conversation">
 <p class="me">When does the insurance on my Sport Chief run out?</p>
 <p class="it">February 14. The registration is good until June.</p>
+</div></section>
 </div>
-</section>
 
 <section class="ai band" id="ai">
 <div class="lead">
@@ -97,18 +101,17 @@
 </section>
 
 <section class="torque" id="torque" data-p><div class="field band">
+<div class="stage" role="img" aria-label="Torque, the MCR Moto mascot, in a warm garage with his torque wrench"><img class="on" data-pose="wrench" src="assets/torque-scene-wrench.webp" width="2100" height="945" loading="lazy" alt=""><img data-pose="think" src="assets/torque-scene-think.webp" width="2100" height="945" loading="lazy" alt=""><img data-pose="talk" src="assets/torque-scene-talk.webp" width="2100" height="945" loading="lazy" alt=""><img data-pose="stop" src="assets/torque-scene-stop.webp" width="2100" height="945" loading="lazy" alt=""><img data-pose="thumbs" src="assets/torque-scene-thumbs.webp" width="2100" height="945" loading="lazy" alt=""></div>
 <div class="intro">
 <h2>No AI of your own? Meet Torque</h2>
-<p class="big">Torque is built into the app. He answers using your own mileage, records and what's coming up.</p>
+<p class="big">Torque is built into the app. He answers using your own mileage, records and what's coming up. Everyone gets a few free messages a month.</p>
 </div>
 <div class="jobs" role="group" aria-label="Ask Torque">
 <button aria-pressed="false" data-pose="talk" data-say="I'll look at the make, year and mileage, then give you a price for today's market.">What's my car worth?</button>
 <button aria-pressed="false" data-pose="stop" data-say="Hold on. I'll check them against the factory numbers and flag anything that looks off.">Are my specs right?</button>
 <button aria-pressed="false" data-pose="thumbs" data-say="Snap a photo. I'll give you the make, model and year.">What bike is this?</button>
-<p>Everyone gets a few free messages a month.</p>
 </div>
 <p class="reply" aria-live="polite">Got a question? Ask me one.</p>
-<div class="stage" role="img" aria-label="Torque, the MCR Moto mascot, in a helmet, goggles and leather jacket"><img class="on" data-pose="lean" src="assets/torque-lean.webp" width="640" height="966" loading="lazy" alt=""><img data-pose="think" src="assets/torque-think.webp" width="640" height="966" loading="lazy" alt=""><img data-pose="talk" src="assets/torque-talk.webp" width="640" height="966" loading="lazy" alt=""><img data-pose="stop" src="assets/torque-stop.webp" width="640" height="966" loading="lazy" alt=""><img data-pose="thumbs" src="assets/torque-thumbs.webp" width="640" height="966" loading="lazy" alt=""></div>
 </div>
 </section>
 
@@ -128,7 +131,7 @@
 <div><h2>Built by Malibu Cafe Racer</h2><p>Coming soon to iPhone, and we’re bringing it to Android soon after. Questions? <a href="mailto:amitdesignweb@gmail.com">amitdesignweb@gmail.com</a></p></div>
 </section>
 </main>
-<footer><span>© 2026 Malibu Cafe Racer</span><a href="privacy/">Privacy Policy</a></footer>
+<footer><span>© 2026 Malibu Cafe Racer</span><a href="about/">About us</a><a href="privacy/">Privacy Policy</a></footer>
 <script>
 {
 const root=document.documentElement,motion=root.classList.contains('m');
@@ -162,10 +165,12 @@ jobs.forEach(b=>b.addEventListener('click',()=>{
   if(motion){pose('think');reply.classList.add('typing');thinking=setTimeout(answer,1300)}else answer();
 }));
 
+const open=document.querySelector('.open'),first=open.querySelector('.hero');
 if(motion){
   // Reveal once on the way down.
-  const groups=['.lead>*','.keys li','.never','.keys h2','.wall h2','.app h2','.app .big','.app dl div','.torque h2','.torque .big','.jobs>*','.plans h2','.tiers>div','.end>*'];
+  const groups=['.ask .pitch>*','.lead>*','.keys li','.never','.keys h2','.wall h2','.app h2','.app .big','.app dl div','.torque h2','.torque .big','.jobs>*','.plans h2','.tiers>div','.end>*'];
   groups.forEach(q=>$(q).forEach((e,i)=>{e.classList.add('r');e.style.setProperty('--i',i)}));
+  $('.talk p').forEach((e,i)=>{e.classList.add('r');e.style.setProperty('--i',5+i*9)});
   $('.wall li').forEach((e,i)=>e.style.setProperty('--i',i%3));
   const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
   $('.r').forEach(e=>seen.observe(e));
@@ -176,18 +181,18 @@ if(motion){
   const draw=()=>{
     queued=false;const h=innerHeight;
     root.style.setProperty('--read',Math.min(1,scrollY/Math.max(1,root.scrollHeight-h)));
+    // The bike stays put while the first words leave and its headlight warms up.
+    open.style.setProperty('--go',Math.min(1,Math.max(0,scrollY/first.offsetHeight)).toFixed(4));
     // Tiles start fully clipped, which an observer can't see, so open them by position.
     tiles=tiles.filter(t=>{const go=t.getBoundingClientRect().top<h*.92;if(go)t.classList.add('in');return !go});
     const boxes=parts.map(e=>e.getBoundingClientRect());
     parts.forEach((e,i)=>{const b=boxes[i];if(b.bottom<-200||b.top>h+200)return;
-      const p=e.matches('.hero')?.5+Math.min(1,scrollY/b.height)/2:Math.min(1,Math.max(0,(h-b.top)/(h+b.height)));
+      const p=Math.min(1,Math.max(0,(h-b.top)/(h+b.height)));
       e.style.setProperty('--p',p.toFixed(4))});
   };
   const ask=()=>{if(!queued){queued=true;requestAnimationFrame(draw)}};
   addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);draw();
 
-  if(matchMedia('(hover:hover)').matches){const hero=document.querySelector('.hero');
-    hero.addEventListener('pointermove',e=>hero.style.setProperty('--mx',(e.clientX/innerWidth*2-1).toFixed(3)))}
 }
 }
 </script>
