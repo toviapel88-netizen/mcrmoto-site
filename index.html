@@ -15,11 +15,23 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon-180.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="stylesheet" href="style.css?v=31">
+<link rel="stylesheet" href="style.css?v=32">
 <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver"in window)document.documentElement.classList.add("m")</script>
 </head>
 <body>
-<header><i class="fuel" aria-hidden="true"></i>
+<section class="opening" aria-label="Malibu Cafe Racer">
+<canvas aria-hidden="true"></canvas>
+<div class="opening-in">
+<p class="small" data-build>MALIBU</p>
+<p class="huge" data-build>MCR</p>
+<p class="small two" data-build>CAFE RACER</p>
+<img class="crest" src="assets/crest-gold.webp" width="772" height="784" fetchpriority="high" alt="MCR Garage crest: a gold shield with wings and a crown">
+<p class="line">Every machine you own, kept in one calm place.</p>
+<a class="enter" href="#home">Enter garage</a>
+</div>
+</section>
+<script src="intro.js?v=32"></script>
+<header id="home"><i class="fuel" aria-hidden="true"></i>
 <a class="brand" href="./">MCR Moto</a>
 <nav><a class="opt" href="#ai">Your AI</a><a class="opt" href="#app">The app</a><a href="#plans">Plans</a><a class="abt" href="about/">About us</a><a class="get" href="#launch">Get the app</a></nav>
 </header>
@@ -209,12 +221,13 @@ if(motion){
   // Tab key users never land on something hidden.
   document.addEventListener('focusin',e=>e.target.closest('.r')?.classList.add('in'));
 
+  const intro=document.querySelector('.opening'),lead=()=>intro.offsetHeight;
   const parts=$('[data-p]');let queued=false,tiles=$('.wall li');
   const draw=()=>{
     queued=false;const h=innerHeight;
-    root.style.setProperty('--read',Math.min(1,scrollY/Math.max(1,root.scrollHeight-h)));
+    root.style.setProperty('--read',Math.min(1,Math.max(0,scrollY-lead())/Math.max(1,root.scrollHeight-h-lead())));
     // The bike stays put while the first words leave and its headlight warms up.
-    open.style.setProperty('--go',Math.min(1,Math.max(0,scrollY/first.offsetHeight)).toFixed(4));
+    open.style.setProperty('--go',Math.min(1,Math.max(0,(scrollY-lead())/first.offsetHeight)).toFixed(4));
     // Tiles start fully clipped, which an observer can't see, so open them by position.
     tiles=tiles.filter(t=>{const go=t.getBoundingClientRect().top<h*.92;if(go)t.classList.add('in');return !go});
     const boxes=parts.map(e=>e.getBoundingClientRect());
