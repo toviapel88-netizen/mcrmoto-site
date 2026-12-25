@@ -18,3 +18,9 @@
 .hint{margin-top:26px;font-size:15px;color:var(--brown)}
 #who,#host{overflow-wrap:anywhere}
 .connect h1:focus{outline:none}
+.connect .mark{width:132px;margin-bottom:26px}
+.connect h2{font-size:26px;margin:34px 0 14px}
+.connect .steps{list-style:none;margin:0;padding:0}
+.connect .steps li{padding:16px 0;border-top:1px solid #bfae90;font-size:17px;line-height:1.55}
+.connect .steps b{display:block}
+.connect .go.home{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:26px}

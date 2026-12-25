@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon-180.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="stylesheet" href="style.css?v=28">
+<link rel="stylesheet" href="style.css?v=29">
 <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver"in window)document.documentElement.classList.add("m")</script>
 </head>
 <body>
@@ -30,7 +30,12 @@
 <section class="hero"><div class="pitch">
 <h1><span>Everything</span> <span>you’ve worked</span> <span>for, looked</span> <span>after</span></h1>
 <p>One private place for the service, paperwork and history of every vehicle you own.</p>
-<span class="soon">Coming soon to iPhone &amp; Android</span>
+<span class="soon">Coming soon to iPhone</span>
+<form class="launch" id="launch" action="mailto:amitdesignweb@gmail.com" method="post" enctype="text/plain">
+<label for="launch-email">Tell me when it launches</label>
+<div><input id="launch-email" name="email" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Join the launch list</button></div>
+<p class="launch-note" hidden>Thanks — your email app should open with your address ready to send. If it doesn't, write to <a href="mailto:amitdesignweb@gmail.com">amitdesignweb@gmail.com</a> and we'll add you.</p>
+</form>
 </div></section>
 <section class="hero ask"><div class="pitch">
 <h2>Talk to your garage</h2>
@@ -76,12 +81,12 @@
 <section class="wall" aria-label="Vehicle types">
 <h2>If it has an engine, or follows one, it fits</h2>
 <ul>
-<li><img src="assets/art-motorcycle.webp" width="800" height="800" loading="lazy" alt=""><span>Motorcycles</span></li>
-<li><img src="assets/art-car.webp" width="800" height="800" loading="lazy" alt=""><span>Cars</span></li>
-<li><img src="assets/art-boat.webp" width="800" height="800" loading="lazy" alt=""><span>Boats</span></li>
-<li><img src="assets/art-plane.webp" width="800" height="800" loading="lazy" alt=""><span>Planes</span></li>
-<li><img src="assets/art-rv.webp" width="800" height="800" loading="lazy" alt=""><span>RVs and trailers</span></li>
-<li><img src="assets/art-heavy.webp" width="800" height="800" loading="lazy" alt=""><span>Heavy machinery</span></li>
+<li><img src="https://images.unsplash.com/photo-1775829866860-1d6e6b5e7ebc?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" width="1200" height="1200" loading="lazy" alt="A vintage motorcycle in a real workshop"><span>Motorcycles</span></li>
+<li><img src="https://images.unsplash.com/photo-1529689989216-0d8698e129c5?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" width="1200" height="1200" loading="lazy" alt="A classic car on a coastal road at golden hour"><span>Cars</span></li>
+<li><img src="https://images.unsplash.com/photo-1575595251064-151100ed9505?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" width="1200" height="1200" loading="lazy" alt="Boats in a marina at golden hour"><span>Boats</span></li>
+<li><img src="https://images.unsplash.com/photo-1606988271123-4b84f4341259?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" width="1200" height="1200" loading="lazy" alt="A small propeller plane, nose on"><span>Planes</span></li>
+<li><img src="https://images.unsplash.com/photo-1674935644502-5d7d01b02dac?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" width="1200" height="1200" loading="lazy" alt="A camper van on a desert road at golden hour"><span>RVs and trailers</span></li>
+<li><img src="https://images.unsplash.com/photo-1790858984832-fa2a856fc21f?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" width="1200" height="1200" loading="lazy" alt="A tractor working a field"><span>Heavy machinery</span></li>
 </ul>
 </section>
 
@@ -101,37 +106,50 @@
 </section>
 
 <section class="torque" id="torque" data-p><div class="field band">
-<div class="stage" role="img" aria-label="Torque, the MCR Moto mascot, in a warm garage with his torque wrench"><img class="on" data-pose="wrench" src="assets/torque-scene-wrench.webp" width="2100" height="945" loading="lazy" alt=""><img data-pose="think" src="assets/torque-scene-think.webp" width="2100" height="945" loading="lazy" alt=""><img data-pose="talk" src="assets/torque-scene-talk.webp" width="2100" height="945" loading="lazy" alt=""><img data-pose="stop" src="assets/torque-scene-stop.webp" width="2100" height="945" loading="lazy" alt=""><img data-pose="thumbs" src="assets/torque-scene-thumbs.webp" width="2100" height="945" loading="lazy" alt=""></div>
+<div class="stage" role="img" aria-label="Torque, the MCR Moto mascot, in a warm garage with his torque wrench"><img class="on" src="assets/torque-scene-wrench.webp" width="2100" height="945" loading="lazy" alt=""></div>
 <div class="intro">
 <h2>No AI of your own? Meet Torque</h2>
 <p class="big">Torque is built into the app. He answers using your own mileage, records and what's coming up. Everyone gets a few free messages a month.</p>
 </div>
 <div class="jobs" role="group" aria-label="Ask Torque">
-<button aria-pressed="false" data-pose="talk" data-say="I'll look at the make, year and mileage, then give you a price for today's market.">What's my car worth?</button>
-<button aria-pressed="false" data-pose="stop" data-say="Hold on. I'll check them against the factory numbers and flag anything that looks off.">Are my specs right?</button>
-<button aria-pressed="false" data-pose="thumbs" data-say="Snap a photo. I'll give you the make, model and year.">What bike is this?</button>
+<button aria-pressed="false" data-say="I'll look at the make, year and mileage, then give you a price for today's market.">What's my car worth?</button>
+<button aria-pressed="false" data-say="Hold on. I'll check them against the factory numbers and flag anything that looks off.">Are my specs right?</button>
+<button aria-pressed="false" data-say="Snap a photo. I'll give you the make, model and year.">What bike is this?</button>
 </div>
 <p class="reply" aria-live="polite">Got a question? Ask me one.</p>
 </div>
 </section>
 
+<section class="family band">
+<div>
+<h2>Built by a father and son</h2>
+<p>MCR Moto began with a son watching his father. Amit has spent his life collecting beautiful machinery — about twenty motorcycles, cars, and the heavy equipment his businesses run on — and the paperwork was always at home, never where he was. His son Tovi built him one place for all of it. <a href="about/">Read our story</a></p>
+<a class="cta" href="#launch">Coming soon to iPhone — join the launch list</a>
+</div>
+<img src="https://images.unsplash.com/photo-1600785213291-8dbb99be0da6?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" width="1000" height="1500" loading="lazy" alt="A café racer motorcycle in a real workshop, in warm light">
+</section>
+
 <section class="plans band" id="plans">
 <h2>Start free. Add what you need.</h2>
 <div class="tiers">
-<div><h3>Free</h3><p class="price">$0</p><p class="per">In your garage</p><dl><div><dt>Vehicles</dt><dd>3</dd></div></dl><p class="per">Each month</p><dl><div><dt>Torque messages</dt><dd>5</dd></div><div><dt>Price estimates</dt><dd>1</dd></div><div class="no"><dt>Spec auto-fills</dt><dd>None</dd></div><div class="no"><dt>Photo IDs</dt><dd>None</dd></div></dl><p class="per">Included</p><ul><li>Your vehicles, records and reminders</li><li>Photos, fuel and costs</li></ul></div>
-<div class="plus"><h3>Plus</h3><p class="price">$4.99 <span>a month</span></p><p class="per">In your garage</p><dl><div><dt>Vehicles</dt><dd>20</dd></div></dl><p class="per">Each month</p><dl><div><dt>Torque messages</dt><dd>300</dd></div><div><dt>Price estimates</dt><dd>20</dd></div><div><dt>Spec auto-fills</dt><dd>10</dd></div><div><dt>Photo IDs</dt><dd>20</dd></div></dl><p class="per">Included</p><ul><li><b>Connect your own AI</b></li><li>8 app themes</li><li>Set how Torque replies</li></ul></div>
-<div class="pro"><h3>Pro</h3><p class="price">$8.99 <span>a month</span></p><p class="per">In your garage</p><dl><div><dt>Vehicles</dt><dd>40</dd></div></dl><p class="per">Each month</p><dl><div><dt>Torque messages</dt><dd>800</dd></div><div><dt>Price estimates</dt><dd>25</dd></div><div><dt>Spec auto-fills</dt><dd>40</dd></div><div><dt>Photo IDs</dt><dd>40</dd></div></dl><p class="per">Included</p><ul><li><b>Connect your own AI</b></li><li>Everything in Plus</li><li>Spending reports</li><li>Service history as a PDF</li><li>Custom app icon</li></ul></div>
-<div class="top"><h3>Premium</h3><p class="price">$15.99 <span>a month</span></p><p class="per">In your garage</p><dl><div><dt>Vehicles</dt><dd>Unlimited</dd></div></dl><p class="per">Each month</p><dl><div><dt>Torque messages</dt><dd>1,600</dd></div><div><dt>Price estimates</dt><dd>50</dd></div><div><dt>Spec auto-fills</dt><dd>50</dd></div><div><dt>Photo IDs</dt><dd>50</dd></div></dl><p class="per">Included</p><ul><li><b>Connect your own AI</b></li><li>Everything in Pro</li><li>Value tracker for up to 10 vehicles</li><li>Share your garage with up to 5 people</li><li>Sell-ready report</li><li>Torque remembers you</li><li>3 more themes</li></ul></div>
+<div><h3>Free</h3><p class="price">$0</p><p class="who">Try it with up to 3 vehicles.</p><p class="per">In your garage</p><dl><div><dt>Vehicles</dt><dd>3</dd></div></dl><p class="per">Each month</p><dl><div><dt>Torque messages</dt><dd>5</dd></div><div><dt>Price estimates</dt><dd>1</dd></div><div class="no"><dt>Spec auto-fills</dt><dd>None</dd></div><div class="no"><dt>Photo IDs</dt><dd>None</dd></div></dl><p class="per">Included</p><ul><li>Your vehicles, records and reminders</li><li>Photos, fuel and costs</li></ul></div>
+<div class="plus"><h3>Plus</h3><p class="badge">Most popular</p><p class="price">$4.99 <span>a month</span></p><p class="who">For most owners: up to 20 vehicles, and connect your own AI.</p><p class="per">In your garage</p><dl><div><dt>Vehicles</dt><dd>20</dd></div></dl><p class="per">Each month</p><dl><div><dt>Torque messages</dt><dd>300</dd></div><div><dt>Price estimates</dt><dd>20</dd></div><div><dt>Spec auto-fills</dt><dd>10</dd></div><div><dt>Photo IDs</dt><dd>20</dd></div></dl><p class="per">Included</p><ul><li><b>Connect your own AI</b></li><li>8 app themes</li><li>Set how Torque replies</li></ul></div>
+<div class="pro"><h3>Pro</h3><p class="price">$8.99 <span>a month</span></p><p class="who">Bigger collections, spending reports and PDF service history.</p><p class="per">In your garage</p><dl><div><dt>Vehicles</dt><dd>40</dd></div></dl><p class="per">Each month</p><dl><div><dt>Torque messages</dt><dd>800</dd></div><div><dt>Price estimates</dt><dd>25</dd></div><div><dt>Spec auto-fills</dt><dd>40</dd></div><div><dt>Photo IDs</dt><dd>40</dd></div></dl><p class="per">Included</p><ul><li><b>Connect your own AI</b></li><li>Everything in Plus</li><li>Spending reports</li><li>Service history as a PDF</li><li>Custom app icon</li></ul></div>
+<div class="top"><h3>Premium</h3><p class="price">$15.99 <span>a month</span></p><p class="who">Unlimited vehicles, garage sharing and a value tracker.</p><p class="per">In your garage</p><dl><div><dt>Vehicles</dt><dd>Unlimited</dd></div></dl><p class="per">Each month</p><dl><div><dt>Torque messages</dt><dd>1,600</dd></div><div><dt>Price estimates</dt><dd>50</dd></div><div><dt>Spec auto-fills</dt><dd>50</dd></div><div><dt>Photo IDs</dt><dd>50</dd></div></dl><p class="per">Included</p><ul><li><b>Connect your own AI</b></li><li>Everything in Pro</li><li>Value tracker for up to 10 vehicles</li><li>Share your garage with up to 5 people</li><li>Sell-ready report</li><li>Torque remembers you</li><li>3 more themes</li></ul></div>
 </div>
+<p class="assure">Cancel anytime in your Apple ID settings. You keep every vehicle and record if you downgrade or pause. No ads, ever.</p>
+<p class="gloss">Two words we use: a <b>photo ID</b> is snapping a photo and letting the app identify the vehicle. A <b>spec auto-fill</b> is the app filling in the factory specs for you.</p>
 <p class="fine">US prices. If you change to a smaller plan, you keep every vehicle, but can't add more while you're over its limit. Monthly amounts start over on the 1st and don't carry over. An auto-fill also covers double-checking specs you already have. Your own AI doesn't use up Torque messages, and can add up to 200 things a day. Its maker may charge for its own plan.</p>
 </section>
 
+<section class="trust"><p>No ads. No tracking. We never sell your data. Apple handles payment — cancel anytime.</p></section>
+
 <section class="end">
 <img src="assets/malibu-cafe-racer.png" width="400" height="400" alt="Malibu Cafe Racer logo: a rider on a vintage motorcycle">
-<div><h2>Built by Malibu Cafe Racer</h2><p>Coming soon to iPhone, and we’re bringing it to Android soon after. Questions? <a href="mailto:amitdesignweb@gmail.com">amitdesignweb@gmail.com</a></p></div>
+<div><h2>Built by Malibu Cafe Racer</h2><p>Coming soon to iPhone. <a href="#launch">Join the launch list</a>, or write to us: <a href="mailto:amitdesignweb@gmail.com">amitdesignweb@gmail.com</a></p></div>
 </section>
 </main>
-<footer><span>© 2026 Malibu Cafe Racer</span><a href="about/">About us</a><a href="privacy/">Privacy Policy</a></footer>
+<footer><span>© 2026 Malibu Cafe Racer</span><a href="about/">About us</a><a href="#plans">Plans</a><a href="connect/">Connect your AI</a><a href="privacy/">Privacy Policy</a><a href="mailto:amitdesignweb@gmail.com">Contact</a><span class="credits">Photos via Unsplash: Haberdoedas, Jeison Higuita, Austin Kirk, Artiom Vallat, Leo_Visions, proudlyswazi, Liz Weddon.</span></footer>
 <script>
 {
 const root=document.documentElement,motion=root.classList.contains('m');
@@ -152,23 +170,31 @@ const show=i=>{
 };
 asks.forEach((b,i)=>b.addEventListener('click',()=>{b.closest('.asks').classList.add('used');show(i)}));
 
-// Torque: thinks it over, then answers in the pose that fits.
-const jobs=$('.jobs button'),poses=$('.stage img'),reply=document.querySelector('.reply');
+// Torque: thinks it over, then answers. One Torque, one garage.
+const jobs=$('.jobs button'),reply=document.querySelector('.reply');
 const text=document.createElement('span'),wait=dots.cloneNode(true);
 text.className='words';text.textContent=reply.textContent;reply.replaceChildren(text,wait);
-const pose=n=>poses.forEach(p=>p.classList.toggle('on',p.dataset.pose===n));
 let thinking;
 jobs.forEach(b=>b.addEventListener('click',()=>{
   if(b.getAttribute('aria-pressed')==='true')return;
   clearTimeout(thinking);jobs.forEach(o=>o.setAttribute('aria-pressed',o===b));
-  const answer=()=>{reply.classList.remove('typing');text.textContent=b.dataset.say;pose(b.dataset.pose)};
-  if(motion){pose('think');reply.classList.add('typing');thinking=setTimeout(answer,1300)}else answer();
+  const answer=()=>{reply.classList.remove('typing');text.textContent=b.dataset.say};
+  if(motion){reply.classList.add('typing');thinking=setTimeout(answer,1300)}else answer();
 }));
+
+// Launch list: no server yet, so the visitor's own email app carries the address to us.
+const lf=document.querySelector('#launch');
+if(lf)lf.addEventListener('submit',e=>{
+  e.preventDefault();
+  const em=lf.querySelector('input').value.trim();if(!em)return;
+  lf.querySelector('.launch-note').hidden=false;
+  location.href='mailto:amitdesignweb@gmail.com?subject='+encodeURIComponent('MCR Moto launch list')+'&body='+encodeURIComponent('Please tell me when MCR Moto launches.\nMy email: '+em);
+});
 
 const open=document.querySelector('.open'),first=open.querySelector('.hero');
 if(motion){
   // Reveal once on the way down.
-  const groups=['.ask .pitch>*','.lead>*','.keys li','.never','.keys h2','.wall h2','.app h2','.app .big','.app dl div','.torque h2','.torque .big','.jobs>*','.plans h2','.tiers>div','.end>*'];
+  const groups=['.ask .pitch>*','.lead>*','.keys li','.never','.keys h2','.wall h2','.app h2','.app .big','.app dl div','.torque h2','.torque .big','.jobs>*','.family h2','.family p','.family img','.plans h2','.tiers>div','.assure','.end>*'];
   groups.forEach(q=>$(q).forEach((e,i)=>{e.classList.add('r');e.style.setProperty('--i',i)}));
   $('.talk p').forEach((e,i)=>{e.classList.add('r');e.style.setProperty('--i',5+i*9)});
   $('.wall li').forEach((e,i)=>e.style.setProperty('--i',i%3));

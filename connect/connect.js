@@ -108,7 +108,7 @@ async function start() {
     try { returning = JSON.parse(sessionStorage.getItem('connect')); } catch { /* nothing saved */ }
     sessionStorage.removeItem('connect');
     history.replaceState(null, '', HERE); // drop Google's code from the address bar
-    if (!returning) { stop('Start from your AI: add MCR Moto there and press Connect.'); return; }
+    if (!returning) { show('hello'); return; }
     request = returning.request;
   }
   try {
