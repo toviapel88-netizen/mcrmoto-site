@@ -10,8 +10,8 @@
 <meta name="theme-color" content="#e6dac6">
 <link rel="icon" href="../assets/icon-180.png">
 <link rel="stylesheet" href="../style.css?v=32">
-<link rel="stylesheet" href="connect.css?v=2">
-<script src="connect.js?v=2" defer></script>
+<link rel="stylesheet" href="connect.css?v=3">
+<script src="connect.js?v=3" defer></script>
 </head>
 <body>
 <header><a class="brand" href="../">MCR Moto</a></header>
@@ -24,12 +24,17 @@
 <img class="mark" src="../assets/malibu-cafe-racer.png" width="400" height="400" alt="Malibu Cafe Racer logo: a rider on a vintage motorcycle">
 <h1>Connect your AI to your garage</h1>
 <p>Claude or ChatGPT can look at your MCR Moto garage and add to it for you, once you say yes. It comes with every paid plan.</p>
-<h2>Connect Claude or ChatGPT</h2>
+<p class="never small-only">Do this on a computer. Open mcrmoto.com/connect there.</p>
+<h2>Connect Claude</h2>
 <ol class="steps">
-<li><b>Open its connectors.</b> On a computer, open Claude's settings, find Connectors and choose Add custom connector. ChatGPT needs its developer mode turned on, and not every ChatGPT plan has it.</li>
-<li><b>Paste this address.</b> <code class="address">https://uxbnnrydamcdtgbhzaon.supabase.co/functions/v1/assistant-mcp</code></li>
+<li><b>Copy this address.</b> <code class="address" id="address">https://uxbnnrydamcdtgbhzaon.supabase.co/functions/v1/assistant-mcp</code>
+<button class="go" id="copy" type="button">Copy address</button><span class="copied" role="status"></span></li>
+<li><b>Open <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener noreferrer">Claude's connectors page</a>.</b> Press Add, then Add custom connector. Paste the address there and finish adding it. Pasting it into a chat won't work.</li>
 <li><b>Press Connect.</b> It brings you back here. Sign in to MCR Moto, choose what it can do, and press Allow.</li>
 </ol>
+<p>After that, Claude can use your garage on your phone too.</p>
+<h2>Connect ChatGPT</h2>
+<p>Use the same address in ChatGPT's connector settings, on a computer. It needs developer mode turned on, and not every ChatGPT plan has it.</p>
 <h2>Using a different assistant?</h2>
 <p>If it asks for a key, make one in the app: Settings, Connected assistants. Give your assistant the key and the address above.</p>
 <p class="never">An assistant can never delete anything, edit your vehicles or reach your billing.</p>

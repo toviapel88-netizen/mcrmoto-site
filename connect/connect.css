@@ -26,3 +26,7 @@
 .connect .go.home{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:26px}
 .connect .address{display:block;margin-top:10px;padding:14px 16px;border-radius:12px;background:#f6efe2;font:15px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 .connect p+.never{margin-top:24px}
+.connect .steps a{color:inherit;text-underline-offset:4px}
+.connect .copied{display:block;margin-top:8px;font-size:15px;font-weight:600}.connect .copied:empty{display:none}
+.small-only{display:none}
+@media (max-width:700px){.connect .small-only{display:block;margin-top:22px}}

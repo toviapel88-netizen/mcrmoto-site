@@ -98,6 +98,16 @@ $('#allow-form').addEventListener('submit', (e) => {
 });
 $('#deny').addEventListener('click', async () => { await endLogin(); leave(info.deny_url); });
 $('#switch').addEventListener('click', () => { endLogin(); show('signin'); });
+$('#copy').addEventListener('click', async () => {
+  const address = $('#address'), done = $('.copied');
+  try {
+    await navigator.clipboard.writeText(address.textContent);
+    done.textContent = 'Copied. Now paste it in the connectors page.';
+  } catch {
+    getSelection().selectAllChildren(address);
+    done.textContent = 'Press Copy on your keyboard: the address is selected.';
+  }
+});
 
 async function start() {
   // Never usable inside another site's frame, where a click could be tricked out of someone.
