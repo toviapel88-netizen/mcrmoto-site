@@ -80,6 +80,7 @@ nav{display:flex;gap:32px;font-weight:600}
 .tiers>div{background:#f6efe2;border-radius:20px;padding:26px 24px}
 .tiers .plus{background:var(--ember);color:#140a04}.tiers .pro{background:var(--gold)}.tiers .top{background:var(--ink);color:#f5efe3}
 .price{font-size:32px;font-weight:600;line-height:1.2;margin:8px 0 18px;letter-spacing:-.02em}.price span{font-size:15px;font-weight:400;letter-spacing:0;white-space:nowrap}
+.yearly{margin:-14px 0 16px;font-size:16px;font-weight:600}.top .yearly{color:var(--gold)}
 .tiers li{padding:9px 0;border-top:1px solid #0003;font-size:16px;line-height:1.4}
 .tiers .top li{border-color:#fff3}.top b,.top .price{color:var(--gold)}.fine{margin-top:20px;color:var(--brown)}
 
