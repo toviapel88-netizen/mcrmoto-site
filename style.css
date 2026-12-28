@@ -258,3 +258,4 @@ body>main,body>footer{position:relative;z-index:1}body>main{background:var(--pap
 #home{scroll-margin-top:-71px}
 @media(max-width:760px){.opening-in{--u:min(1svh,2.05vw)}.opening .huge{font-size:min(17svh,31vw)}.opening .small{font-size:min(2.6svh,5vw)}.opening .crest{height:min(41svh,84vw)}}
 @media(max-width:760px){#home{scroll-margin-top:-59px}}
+.keys li a{color:#fff;font-weight:600}
