@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon-180.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="stylesheet" href="style.css?v=32">
+<link rel="stylesheet" href="style.css?v=33">
 <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver"in window)document.documentElement.classList.add("m")</script>
 </head>
 <body>
@@ -132,6 +132,25 @@
 </div>
 </section>
 
+<section class="tour band" id="tour">
+<div>
+<h2>See how it works</h2>
+<p class="big">Torque shows you around. Watch his short tour of the app, or take it step by step — it's the same welcome he gives you inside the app, the first time you open it.</p>
+<ol>
+<li><b>Your whole garage, in one place.</b> Motorcycles, cars, boats, planes and heavy machinery — every machine you own, side by side.</li>
+<li><b>Add a machine.</b> Add it yourself with a tap, or just talk to Torque and he'll file it for you.</li>
+<li><b>Records and reminders.</b> Service, insurance, registration and warranty dates live with each machine, and Torque reminds you before anything expires.</li>
+<li><b>Send it to your mechanic.</b> The whole service history of any machine, in one tidy report.</li>
+<li><b>Connect your own assistant.</b> In Settings, give your own AI a key, and it can add notes and photos to your garage for you.</li>
+</ol>
+<a class="cta" href="#launch">Join the launch list</a>
+</div>
+<div class="watch">
+<div class="phone"><video controls playsinline preload="none" poster="assets/torque-scene-talk.webp" src="assets/tutorial.mp4" aria-label="Torque's short tour of the MCR Moto app"></video></div>
+<p class="cap">Torque's tour of the app, in about thirty seconds.</p>
+</div>
+</section>
+
 <section class="family band">
 <div>
 <h2>Built by a father and son</h2>
@@ -212,7 +231,7 @@ lf.addEventListener('submit',async e=>{
 const open=document.querySelector('.open'),first=open.querySelector('.hero');
 if(motion){
   // Reveal once on the way down.
-  const groups=['.ask .pitch>*','.lead>*','.keys li','.never','.keys h2','.wall h2','.app h2','.app .big','.app dl div','.torque h2','.torque .big','.jobs>*','.family h2','.family p','.plans h2','.tiers>div','.assure','.end>*'];
+  const groups=['.ask .pitch>*','.lead>*','.keys li','.never','.keys h2','.wall h2','.app h2','.app .big','.app dl div','.torque h2','.torque .big','.jobs>*','.tour h2','.tour .big','.tour li','.tour .watch','.family h2','.family p','.plans h2','.tiers>div','.assure','.end>*'];
   groups.forEach(q=>$(q).forEach((e,i)=>{e.classList.add('r');e.style.setProperty('--i',i)}));
   $('.talk p').forEach((e,i)=>{e.classList.add('r');e.style.setProperty('--i',5+i*9)});
   $('.wall li').forEach((e,i)=>e.style.setProperty('--i',i%3));

@@ -55,6 +55,15 @@ nav{display:flex;gap:32px;font-weight:600}
 .big{font-size:20px;margin-top:22px;max-width:46ch}
 .app dl{margin-top:32px}.app dl div{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:14px 0;border-top:1px solid #bfae90}
 .app dd{color:var(--brown)}
+
+/* See how it works: Torque's tour, as a video and in five steps. */
+.tour{display:grid;grid-template-columns:1.25fr 1fr;gap:72px;align-items:center}
+.tour ol{list-style:none;counter-reset:step;margin-top:36px}
+.tour li{counter-increment:step;position:relative;padding:18px 0 18px 52px;border-top:1px solid #bfae90;font-size:19px;color:var(--brown)}
+.tour li::before{content:counter(step);position:absolute;left:0;top:14px;font:700 26px Cinzel,Georgia,serif;color:var(--gold)}
+.tour li b{color:var(--ink)}
+.tour video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#0e1016}
+.tour .cap{margin-top:16px;text-align:center;color:var(--brown);font-size:15px}
 /* Meet Torque is one painted garage: the wall in the picture is the wall behind the words. */
 .torque .field{position:relative;overflow:hidden;display:grid;grid-template:"intro" auto "reply" auto "jobs" auto/minmax(0,1fr);align-content:center;min-height:clamp(600px,56.2vw,max(900px,45vw));padding:56px var(--gut) 56px calc(var(--gut) + min(1200px,100vw - 2*var(--gut))*.46);background:#cb8829}
 .intro{grid-area:intro}
@@ -87,10 +96,10 @@ nav{display:flex;gap:32px;font-weight:600}
 .end img{width:190px;filter:invert(1)}.end p{margin-top:16px;font-size:19px;color:var(--dim)}.end a{color:var(--gold)}
 footer{background:var(--ink);color:var(--dim);display:flex;gap:28px;flex-wrap:wrap;padding:24px var(--gut) 40px;font-size:15px;border-top:1px solid #38332a}
 
-@media(max-width:1000px){.tiers{grid-template-columns:1fr 1fr}.demo,.keys,.app{gap:40px}.app dl div{grid-template-columns:1fr;gap:2px}}
+@media(max-width:1000px){.tiers{grid-template-columns:1fr 1fr}.demo,.keys,.app,.tour{gap:40px}.app dl div{grid-template-columns:1fr;gap:2px}}
 @media(max-width:760px){
 header{height:60px}html{scroll-padding-top:59px}nav{gap:18px;font-size:15px}.brand{font-size:19px}:root{--gut:20px}
-.lead,.demo,.keys,.app{grid-template-columns:1fr}
+.lead,.demo,.keys,.app,.tour{grid-template-columns:1fr}
 .torque .field{grid-template:"intro" auto "jobs" auto "reply" auto/minmax(0,1fr);align-content:start;min-height:0;padding:56px 20px 112vw;background:linear-gradient(#dc9130 calc(100% - 116vw - 130px),#92501e calc(100% - 114vw))}.jobs{padding:28px 0 0}.jobs button{font-size:18px;padding:15px 20px;flex:1 1 100%;text-align:left}
 .reply{justify-self:stretch;min-height:148px;margin:26px 0 0}.reply::before{left:50%;top:100%;margin:0 0 0 -12px;border-width:16px 12px 0;border-color:#f5efe3 transparent transparent}
 .stage{top:auto;height:116vw;-webkit-mask:linear-gradient(#0000,#000 9%);mask:linear-gradient(#0000,#000 9%)}.stage img{object-position:7% 100%}
