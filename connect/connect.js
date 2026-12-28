@@ -70,14 +70,17 @@ $('#password-form').addEventListener('submit', (e) => {
   });
 });
 
-$('#google').addEventListener('click', async () => {
+async function signInWith(provider) {
   const verifier = b64(crypto.getRandomValues(new Uint8Array(48)));
   const digest = b64(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))));
-  sessionStorage.setItem('connect', JSON.stringify({ request, verifier }));
+  sessionStorage.setItem('connect', JSON.stringify({ request, verifier, provider }));
   location.assign(SUPABASE + '/auth/v1/authorize?' + new URLSearchParams({
-    provider: 'google', redirect_to: HERE, code_challenge: digest, code_challenge_method: 's256', prompt: 'select_account',
+    provider, redirect_to: HERE, code_challenge: digest, code_challenge_method: 's256',
+    ...(provider === 'google' ? { prompt: 'select_account' } : {}),
   }));
-});
+}
+$('#google').addEventListener('click', () => signInWith('google'));
+$('#apple').addEventListener('click', () => signInWith('apple'));
 
 $('#allow-form').addEventListener('submit', (e) => {
   e.preventDefault();
@@ -107,9 +110,9 @@ async function start() {
   } else {
     try { returning = JSON.parse(sessionStorage.getItem('connect')); } catch { /* nothing saved */ }
     sessionStorage.removeItem('connect');
-    history.replaceState(null, '', HERE); // drop Google's code from the address bar
+    history.replaceState(null, '', HERE); // drop the sign-in code from the address bar
     if (!returning) {
-      // Back from Google with a code or an error in the address, but nothing saved:
+      // Back from Apple or Google with a code or an error in the address, but nothing saved:
       // that sign-in didn't finish, so this isn't a cold arrival.
       if (query.has('code') || query.has('error')) { stop('Start from your AI: add MCR Moto there and press Connect.'); return; }
       show('hello'); return;
@@ -130,6 +133,6 @@ async function start() {
     } catch { /* fall through to the sign-in form */ }
   }
   show('signin');
-  if (returning) $('#password-form .problem').textContent = "Google sign-in didn't finish. Please try again.";
+  if (returning) $('#password-form .problem').textContent = (returning.provider === 'apple' ? 'Apple' : 'Google') + " sign-in didn't finish. Please try again.";
 }
 start();
